@@ -1,4 +1,3 @@
-# Widgets
 `styked_widget` works with any widget by default. But `styled_widget` also comes with some new ones as well as giving special treatment to some common widgets.
 
 ## Styled

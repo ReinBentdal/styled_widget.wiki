@@ -1,4 +1,3 @@
-# Animations
 Styled_widget has built in animations for your widget, which means you dont have to deal with `controllers` and such in most cases. Your entry point for animations with styled_widget is the `animation` method provided for all widgets.
 ```dart
 YourWidget()

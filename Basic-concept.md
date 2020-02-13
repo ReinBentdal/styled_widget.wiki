@@ -1,4 +1,3 @@
-# Basic concept
 The `styled_widget` tree you build is closely related to the actual widget tree built behind the scenes. `styled_widget`\`s main goal is to make widget building much easier and more readable.
 
 Lets start with an example:
