@@ -37,3 +37,5 @@ The `padding` and `elevation` will have different animations.
 
 ## Limitations
 At the moment there are some widget methods which dont hace the `animate` property. In most cases, for example `backgroundColor` and `boxShadow` it is simply because they do not corespond to a specific widget by it self. In this example the `backgroundColor` and `boxShadow` is both part of `DecoratedBox`. If you want to animate them you shoudl use the `decoration` method, which has the `animate` property.
+
+This may change in the future.
