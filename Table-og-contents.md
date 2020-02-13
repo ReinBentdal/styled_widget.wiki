@@ -1,1 +1,0 @@
-# Styled_widget documentation
