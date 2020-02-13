@@ -1,1 +1,1 @@
-Welcome to the styled_widget wiki!
+# Styled_widget - Table of contents
