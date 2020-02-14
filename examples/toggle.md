@@ -1,4 +1,4 @@
-<img src="https://github.com/ReinBentdal/styled_widget/wiki/examples/toggle.gif" />
+<img src="https://github.com/ReinBentdal/styled_widget/wiki/examples/toggle.gif" width="250" />
 
 ```dart
 import 'package:flutter/material.dart';
