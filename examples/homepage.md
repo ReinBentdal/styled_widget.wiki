@@ -86,7 +86,7 @@ class UserCard extends StatelessWidget {
         .padding(horizontal: 20, vertical: 10)
         .backgroundColor(Color(0xff3977ff))
         .borderRadius(all: 20)
-        .elevation(10, shadowColor: Color(0xff3977ff))
+        .elevation(5, shadowColor: Color(0xff3977ff))
         .height(175)
         .alignment(Alignment.center);
   }
@@ -202,11 +202,12 @@ class _SettingsItemState extends State<SettingsItem> {
         .alignment(Alignment.center)
         .borderRadius(all: 15)
         .ripple()
-        .backgroundColor(Colors.white)
-        .borderRadius(all: 15)
+        .backgroundColor(Colors.white, animate: true)
+        .clipRRect(all: 15) // clip ripple
+        .borderRadius(all: 15, animate: true)
+        .elevation(pressed ? 0 : 15, opacity: 0.2, animate: true)
         .constraints(height: 70)
-        .elevation(pressed ? 0 : 50, shadowColor: Colors.black38, animate: true)
-        .padding(vertical: 10)
+        .padding(vertical: 10) // margin
         .gestures(
             onTapChange: (tapStatus) => setState(() => pressed = tapStatus))
         .scale(pressed ? 0.95 : 1.0, animate: true)
