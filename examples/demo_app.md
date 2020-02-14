@@ -1,4 +1,4 @@
-<img src="./demo_app.gif" />
+<img src="https://github.com/ReinBentdal/styled_widget/wiki/examples/demo_app.gif" />
 
 ```dart
 // App design: https://dribbble.com/shots/6459693-Creative-layout-design
