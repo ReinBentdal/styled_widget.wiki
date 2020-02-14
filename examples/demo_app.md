@@ -86,7 +86,7 @@ class UserCard extends StatelessWidget {
         .padding(horizontal: 20, vertical: 10)
         .backgroundColor(Color(0xff3977ff))
         .borderRadius(all: 20)
-        .elevation(10, shadowColor: Color(0xff3977ff))
+        .elevation(15, shadowColor: Color(0xff3977ff).withOpacity(0.6))
         .height(175)
         .alignment(Alignment.center);
   }
