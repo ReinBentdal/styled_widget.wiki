@@ -39,7 +39,7 @@ class _ToggleState extends State<Toggle> {
 
   Widget circle({bool state}) => Styled.widget()
       // inner circle
-      .backgroundColor(state ? Color(0xff46E387) : Colors.red)
+      .backgroundColor(state ? Color(0xff46E387) : Colors.red, animate: true)
       .constraints(width: state ? 0 : 12, height: 12, animate: true)
       .borderRadius(all: state ? 0 : 6, animate: true)
       .alignment(Alignment.center)
