@@ -33,3 +33,17 @@ YourWidget()
   )
 ```
 The `padding` and `elevation` will have different animations.
+
+### Text animations
+To animate the `Text` widget with `styled_widget` you need to use the `Styled.text()` constructor which has the parameter `animate`. Style added to the `Text` widget will not animate.
+```dart
+Styled.text('some text', animate: true)
+  .bold()
+  .fontSize(onTapState ? 18 : 24);
+```
+
+### Icon animations
+```dart
+Styled.icon(Icons.some_icon, animate: true)
+  .iconColor(onTapState ? Colors.blue : Colors.red);
+```

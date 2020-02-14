@@ -19,6 +19,15 @@ Widget build(BuildContext context) {
   return card(child: Text('some text'));
 }
 ```
+You could also do this
+```dart
+Widget card ({Widget child}) => child
+  .padding(all: 20)
+  .backgroundColor(Colors.white)
+  .borderRadius(all: 5)
+  .elevation(10);
+```
+But if the child is `null` in this case, flutter will throw an error.
 
 ## Text (and TextSpan)
 `styled_widget` gives even more methods to the `Text` widget like `bold` and `fontSize` to make it even easier to style

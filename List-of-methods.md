@@ -11,6 +11,7 @@
 * [backgroundBlendMode](#backgroundBlendMode)
 * [backgroundBlur](#backgroundBlur)
 * [borderRadius](#borderRadius)
+* [clipRRect](#clipRRect)
 * [clipOval](#clipOval)
 * [border](#border)
 * [decoration](#decoration)
