@@ -19,3 +19,6 @@ final Widget logo = <Widget>[
     .scale(3)
     .alignment(Alignment.center);
 ```
+
+### result
+<img src="https://github.com/ReinBentdal/styled_widget/blob/master/example/assets/styled_widget.jpg?raw=true" />
