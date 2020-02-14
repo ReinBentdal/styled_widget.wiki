@@ -47,7 +47,6 @@ class _ToggleState extends State<Toggle> {
       // outer circle
       .backgroundColor(Colors.white)
       .constraints(width: state ? 10 : 30, height: 30, animate: true)
-      .animate(Duration(milliseconds: 300), Curves.easeOut)
       .borderRadius(all: 15)
       .padding(right: state ? 10 : 0, animate: true)
       .alignment(
