@@ -20,5 +20,5 @@ final Widget logo = <Widget>[
     .alignment(Alignment.center);
 ```
 
-### result
+### Result
 <img src="https://github.com/ReinBentdal/styled_widget/blob/master/example/assets/styled_widget.jpg?raw=true" />
