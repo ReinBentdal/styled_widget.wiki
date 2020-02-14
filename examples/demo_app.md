@@ -205,7 +205,7 @@ class _SettingsItemState extends State<SettingsItem> {
         .backgroundColor(Colors.white)
         .borderRadius(all: 15)
         .constraints(height: 70)
-        .elevation(pressed ? 0 : 50, shadowColor: Colors.black38, animate: true)
+        .elevation(pressed ? 0 : 20, shadowColor: Colors.black26, animate: true)
         .padding(vertical: 10)
         .gestures(
             onTapChange: (tapStatus) => setState(() => pressed = tapStatus))
@@ -240,5 +240,4 @@ class _SettingsItemState extends State<SettingsItem> {
     );
   }
 }
-
 ```
