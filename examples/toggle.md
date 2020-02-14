@@ -3,18 +3,17 @@
 ```dart
 import 'package:flutter/material.dart';
 import 'package:styled_widget/styled_widget.dart';
-import 'dart:math';
 
 void main() => runApp(app);
 
-final Widget app = MaterialApp(home: Scaffold(body: Test()));
+final Widget app = MaterialApp(home: Scaffold(body: Toggle()));
 
-class Test extends StatefulWidget {
+class Toggle extends StatefulWidget {
   @override
-  _TestState createState() => _TestState();
+  _ToggleState createState() => _ToggleState();
 }
 
-class _TestState extends State<Test> {
+class _ToggleState extends State<Toggle> {
   bool onTapState = false;
   bool toggleState = false;
 
@@ -37,8 +36,6 @@ class _TestState extends State<Test> {
       )
       .scale(tapState ? 0.95 : 1, animate: true)
       .alignment(Alignment.center);
-
-  Widget innerCircle() => Styled.widget();
 
   Widget circle({bool state}) => Styled.widget()
       // inner circle
@@ -70,9 +67,11 @@ class _TestState extends State<Test> {
           onTapChange: (state) => setState(() => onTapState = state),
           onTapUp: (_) => setState(() => toggleState = !toggleState),
         )
-        .backgroundColor(toggleState ? Color(0xffEEF6F1) : Color(0xffF7EEEE), animate: true)
+        .backgroundColor(
+          toggleState ? Color(0xffEEF6F1) : Color(0xffF7EEEE),
+          animate: true,
+        )
         .animate(Duration(milliseconds: 200), Curves.easeInOut);
   }
 }
-
 ```
