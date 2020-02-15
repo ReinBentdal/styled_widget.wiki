@@ -1,4 +1,5 @@
 <img src="https://github.com/ReinBentdal/styled_widget/blob/master/example/assets/styled_widget.jpg?raw=true" />
+
 ```dart
 import 'package:flutter/material.dart';
 import 'package:styled_widget/styled_widget.dart';
