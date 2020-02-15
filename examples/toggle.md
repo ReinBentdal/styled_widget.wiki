@@ -62,7 +62,7 @@ class _ToggleState extends State<Toggle> {
     )
         .gestures(
           onTapChange: (state) => setState(() => onTapState = state),
-          onTapCancel: () => setState(() => toggleState = !toggleState),
+          onTap: () => setState(() => toggleState = !toggleState),
         )
         .alignment(Alignment.center)
         .backgroundColor(
@@ -72,5 +72,4 @@ class _ToggleState extends State<Toggle> {
         .animate(Duration(milliseconds: 200), Curves.easeInOut);
   }
 }
-
 ```
