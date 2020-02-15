@@ -33,12 +33,13 @@ class _ToggleState extends State<Toggle> {
         offset: Offset(0, 15),
         animate: true,
       )
-      .scale(tapState ? 0.95 : 1, animate: true);
+      .scale(tapState ? 0.95 : 1, animate: true)
+      .scale(3);
 
   Widget circle({bool state}) => Styled.widget()
       // inner circle
       .backgroundColor(state ? Color(0xff46E387) : Colors.red, animate: true)
-      .borderRadius(all: state ? 0 : 6, animate: true)
+      .borderRadius(all: 6, animate: true)
       .constraints(width: state ? 0 : 12, height: 12, animate: true)
       .alignment(Alignment.center)
 
@@ -50,8 +51,7 @@ class _ToggleState extends State<Toggle> {
       .alignment(
         state ? Alignment.centerRight : Alignment.centerLeft,
         animate: true,
-      )
-      .animate(Duration(milliseconds: 300), Curves.easeOut);
+      );
 
   @override
   Widget build(BuildContext context) {
@@ -69,7 +69,7 @@ class _ToggleState extends State<Toggle> {
           toggleState ? Color(0xffEEF6F1) : Color(0xffF7EEEE),
           animate: true,
         )
-        .animate(Duration(milliseconds: 200), Curves.easeInOut);
+        .animate(Duration(milliseconds: 300), Curves.easeOut);
   }
 }
 ```
