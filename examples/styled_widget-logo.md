@@ -18,6 +18,5 @@ final Widget logo = <Widget>[
     .padding(all: 20)
     .backgroundColor(Colors.amber)
     .constraints(width: 400)
-    .scale(3)
     .alignment(Alignment.center);
 ```
