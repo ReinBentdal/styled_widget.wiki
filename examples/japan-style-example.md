@@ -69,7 +69,7 @@ class BottomSheet extends StatelessWidget {
         )
         .padding(all: 10)
         .backgroundBlur(20)
-        .clipRRect();
+        .clipRect();
   }
 }
 ```
