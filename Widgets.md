@@ -1,11 +1,11 @@
-`styked_widget` works with any widget by default. But `styled_widget` also comes with some new ones as well as giving special treatment to some common widgets.
+`styled_widget` works with any widget by default. But it also comes with some new ones as well as giving special treatment to some common widgets.
 
 ## Styled
-The extension of `Widget` which `styled_widget` is based on is called `Styled`. If you dont want to specify a spesific child like `Text`, then you shoudl use `Styled`.
+The extension of `Widget` which `styled_widget` is based on is called `Styled`. If you don't want to specify a specific child, like `Text`, then you should use `Styled`.
 ```dart
 Styled.widget(child: Widget);
 ```
-You can use it to for example define a style which does not have a spesific child.
+You can use it to for example define a style that does not have a specific child.
 ```dart
 Widget card = (Widget child) => Styled.widget(child: child)
   .padding(all: 20)
