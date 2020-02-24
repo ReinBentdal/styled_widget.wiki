@@ -1,10 +1,10 @@
-Styled_widget has built in animations for your widget, which means you dont have to deal with `controllers` and such in most cases. Your entry point for animations with styled_widget is the `animation` method provided for all widgets.
+Styled_widget has built-in animations for your widget, which means you don't have to deal with `controllers` and such in most cases. Your entry point for animations with styled_widget is the `animation` method provided for all widgets.
 ```dart
 YourWidget()
   ...
   .animation(Duration duration, Curve curve)
 ```
-All ancestors of this method will inherit the animation. To enable the animation for a ancestor, all you have to do is enable it within it`s method, given it supports it.
+All ancestors of this method will inherit the animation. To enable the animation for an ancestor, all you have to do is enable it within its method, given it supports it.
 ```dart
 YourWidget()
   .padding(
