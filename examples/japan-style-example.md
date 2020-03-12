@@ -54,8 +54,10 @@ class BottomSheet extends StatelessWidget {
             .textColor(Colors.white)
             .fontSize(24)
             .padding(vertical: 15, horizontal: 30)
-            .backgroundColor(Color(0xff41508D))
-            .borderRadius(all: 35)
+            .decorated(
+              color: Color(0xff41508D),
+              borderRadius: BorderRadius.circular(35),
+            )
             .gestures(onTap: () => Navigator.pop(context)),
         Text('サインイン') // bottom description
             .fontSize(18)

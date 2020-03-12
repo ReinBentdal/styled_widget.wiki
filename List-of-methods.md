@@ -29,5 +29,6 @@
 * [scrollable](#scalable)
 * [semanticsLabel](#semanticsLabel)
 * [gestures](#gestures)
+* [parent](#parent)
 
 ## padding

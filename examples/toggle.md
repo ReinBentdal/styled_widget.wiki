@@ -16,54 +16,81 @@ class Toggle extends StatefulWidget {
 class _ToggleState extends State<Toggle> {
   bool onTapState = false;
   bool toggleState = false;
+  static const Color colorRed = Colors.red;
+  static const Color colorGreen = Color(0xff46E387);
 
-  Widget toggleBox({Widget child, bool tapState, bool toggleState}) => child
-      .padding(all: 10)
-      .constraints(height: 50, width: 90)
-      .ripple(splashColor: Colors.white.withOpacity(0.1))
-      .clipRRect(all: 30)
-      .backgroundColor(toggleState ? Color(0xff46E387) : Colors.red,
-          animate: true)
-      .borderRadius(all: 30, animate: true)
-      .boxShadow(
-        color: toggleState
-            ? Color(0xff46E387).withOpacity(0.3)
-            : Colors.red.withOpacity(0.3),
-        blurRadius: 15,
-        offset: Offset(0, 15),
-        animate: true,
-      )
-      .scale(tapState ? 0.95 : 1, animate: true)
-      .scale(3);
+  void _handleTap(bool newState) {
+    setState(() {
+      onTapState = newState;
+    });
+  }
 
-  Widget circle({bool state}) => Styled.widget()
-      // inner circle
-      .backgroundColor(state ? Color(0xff46E387) : Colors.red, animate: true)
-      .borderRadius(all: 6, animate: true)
-      .constraints(width: state ? 0 : 12, height: 12, animate: true)
-      .alignment(Alignment.center)
+  void _handleToggle() {
+    setState(() {
+      toggleState = !toggleState;
+    });
+  }
 
-      // outer circle
-      .backgroundColor(Colors.white)
-      .borderRadius(all: 15)
-      .constraints(width: state ? 10 : 30, height: 30, animate: true)
-      .padding(right: state ? 10 : 0, animate: true)
-      .alignment(
-        state ? Alignment.centerRight : Alignment.centerLeft,
-        animate: true,
-      );
+  final _styledBox = ({
+    @required Widget child,
+    @required bool tapState,
+    @required bool toggleState,
+  }) =>
+      child
+          .padding(all: 10)
+          .constrained(height: 50, width: 90)
+          .ripple(splashColor: Colors.white.withOpacity(0.1))
+          .clipRRect(all: 30)
+          .decorated(
+            color: toggleState ? colorGreen : colorRed,
+            borderRadius: BorderRadius.circular(30),
+            boxShadow: [
+              BoxShadow(
+                color: toggleState
+                    ? colorGreen.withOpacity(0.3)
+                    : colorRed.withOpacity(0.3),
+                blurRadius: 15,
+                offset: Offset(0, 15),
+              ),
+            ],
+            animate: true,
+          )
+          .scale(tapState ? 0.95 : 1, animate: true);
+
+  final _styledOuterCircle = ({
+    @required Widget child,
+    @required bool toggleState,
+  }) =>
+      child
+          .decorated(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(15),
+          )
+          .constrained(width: toggleState ? 10 : 30, height: 30, animate: true)
+          .padding(right: toggleState ? 10 : 0, animate: true)
+          .alignment(
+            toggleState ? Alignment.centerRight : Alignment.centerLeft,
+            animate: true,
+          );
+
+  final _styledInnerCircle = ({
+    @required bool toggleState,
+  }) =>
+      Styled.widget()
+          .decorated(
+            color: toggleState ? colorGreen : colorRed,
+            borderRadius: BorderRadius.circular(6),
+            animate: true,
+          )
+          .constrained(width: toggleState ? 0 : 12, height: 12, animate: true)
+          .alignment(Alignment.center);
 
   @override
   Widget build(BuildContext context) {
-    return toggleBox(
-      child: circle(state: toggleState),
-      tapState: onTapState,
-      toggleState: toggleState,
-    )
-        .gestures(
-          onTapChange: (state) => setState(() => onTapState = state),
-          onTap: () => setState(() => toggleState = !toggleState),
-        )
+    return _styledInnerCircle(toggleState: toggleState)
+        .parent(({Widget child}) => _styledOuterCircle(child: child, toggleState: toggleState))
+        .parent(({Widget child}) => _styledBox(child: child, tapState: onTapState, toggleState: toggleState))
+        .gestures(onTapChange: _handleTap, onTap: _handleToggle)
         .alignment(Alignment.center)
         .backgroundColor(
           toggleState ? Color(0xffEEF6F1) : Color(0xffF7EEEE),

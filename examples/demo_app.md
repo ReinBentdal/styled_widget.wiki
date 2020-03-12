@@ -24,7 +24,7 @@ class UserPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final page = ({Widget child}) => Styled.widget(child: child)
         .padding(vertical: 30, horizontal: 20)
-        .constraints(minHeight: MediaQuery.of(context).size.height - (2 * 30))
+        .constrained(minHeight: MediaQuery.of(context).size.height - (2 * 30))
         .scrollable();
 
     return page(
@@ -46,9 +46,11 @@ class UserCard extends StatelessWidget {
   Widget _buildUserRow() {
     return <Widget>[
       Icon(Icons.account_circle)
-          .backgroundColor(Colors.white)
-          .borderRadius(all: 30)
-          .constraints(height: 50, width: 50)
+          .decorated(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(30),
+          )
+          .constrained(height: 50, width: 50)
           .padding(right: 10),
       <Widget>[
         Text('Rein Gundersen Bentdal')
@@ -84,9 +86,13 @@ class UserCard extends StatelessWidget {
     return <Widget>[_buildUserRow(), _buildUserStats()]
         .toColumn(mainAxisAlignment: MainAxisAlignment.spaceAround)
         .padding(horizontal: 20, vertical: 10)
-        .backgroundColor(Color(0xff3977ff))
-        .borderRadius(all: 20)
-        .elevation(5, shadowColor: Color(0xff3977ff))
+        .decorated(
+            color: Color(0xff3977ff), borderRadius: BorderRadius.circular(20))
+        .elevation(
+          5,
+          shadowColor: Color(0xff3977ff),
+          borderRadius: BorderRadius.circular(20),
+        )
         .height(175)
         .alignment(Alignment.center);
   }
@@ -99,7 +105,7 @@ class ActionsRow extends StatelessWidget {
         .iconColor(Color(0xFF42526F))
         .alignment(Alignment.center)
         .ripple()
-        .constraints(width: 50, height: 50)
+        .constrained(width: 50, height: 50)
         .backgroundColor(Color(0xfff6f5f8))
         .clipOval()
         .padding(bottom: 5);
@@ -205,8 +211,12 @@ class _SettingsItemState extends State<SettingsItem> {
         .backgroundColor(Colors.white, animate: true)
         .clipRRect(all: 25) // clip ripple
         .borderRadius(all: 25, animate: true)
-        .elevation(pressed ? 0 : 20, opacity: 0.15, animate: true) // shadow borderRadius
-        .constraints(height: 80)
+        .elevation(
+          pressed ? 0 : 20,
+          borderRadius: BorderRadius.circular(25),
+          shadowColor: Color(0x30000000),
+        ) // shadow borderRadius
+        .constrained(height: 80)
         .padding(vertical: 12) // margin
         .gestures(
           onTapChange: (tapStatus) => setState(() => pressed = tapStatus),
@@ -220,8 +230,10 @@ class _SettingsItemState extends State<SettingsItem> {
         .iconColor(Colors.white)
         .iconSize(20)
         .padding(all: 12)
-        .backgroundColor(widget.iconBgColor)
-        .borderRadius(all: 30)
+        .decorated(
+          color: widget.iconBgColor,
+          borderRadius: BorderRadius.circular(30),
+        )
         .padding(left: 15, right: 10);
 
     final Widget title =

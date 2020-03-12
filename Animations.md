@@ -26,13 +26,13 @@ YourWidget()
     duration: Duration(milliseconds: 300),
     curve: Curves.easeOut,
   )
-  .elevation(onTapState ? 0 : 10, animate: true)
+  .backgroundColor(onTapState ? Colors.white : Colors.black)
   .animation(
     duration: Duration(milliseconds: 1000),
     curve: Curves.linear,
   )
 ```
-The `padding` and `elevation` will have different animations.
+The `padding` and `backgroundColor` will have different animations.
 
 ### Text animations
 To animate the `Text` widget with `styled_widget` you need to use the `Styled.text()` constructor which has the parameter `animate`. Style added to the `Text` widget will not animate.
