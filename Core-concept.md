@@ -46,3 +46,32 @@ YourWidget()
   .padding(all: 10);
 ```
 will look very different. The first one will have the background color applied after the padding while the second example will apply the background color before the padding. This is just like when you build your widget trees in "native" flutter. 
+
+You may also think this will work:
+```dart
+YourWidget()
+  .backgroundColor(Colors.blue)
+  .borderRadius(all: 5);
+```
+By working i mean you will see the border radius, but you don`t, and the reason is simple. (almost) every method applied will generate a new widget. This means under the hood this will look like:
+```dart
+DecoratedBox(
+  decoration: BoxDecoration(
+    color: Colors.blue,
+  ),
+  child: DecoratedBox(
+    decoration: BoxDecoration(
+      borderRadius: BorderRadius.circular(5),
+    ),
+    child: YourWidget(),
+  )
+);
+```
+The border radius is not applied to the same widget as the background color and the effect will not be visible. You therefore have to use the `decorated` method.
+```dart
+YourWidget()
+  .decorated(
+    color: Colors.blue,
+    borderRadius: BorderRadius.circular(5),
+  );
+```
