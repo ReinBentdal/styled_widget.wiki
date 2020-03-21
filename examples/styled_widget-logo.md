@@ -2,21 +2,50 @@
 
 ```dart
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:styled_widget/styled_widget.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 void main() => runApp(app);
 
-final Widget app = MaterialApp(home: Scaffold(body: logo));
+final Widget app = MaterialApp(home: Scaffold(body: Logo()));
 
-final Widget logo = <Widget>[
-  Image
-    .network('https://external-content.duckduckgo.com/iu/?u=http%3A%2F%2Fcdn.onlinewebfonts.com%2Fsvg%2Fimg_472874.png&f=1&nofb=1')
-    .constrained(width: 50),
-  Text('styled_widget').bold().fontSize(40),
-]
-    .toRow(mainAxisAlignment: MainAxisAlignment.spaceEvenly)
-    .padding(all: 20)
-    .backgroundColor(Colors.amber)
-    .constrained(width: 400)
-    .alignment(Alignment.center);
+class Logo extends StatelessWidget {
+  final TextStyle _textStyle = TextStyle(
+    fontWeight: FontWeight.bold,
+    fontSize: 40,
+    color: Colors.white,
+  );
+
+  final _widgetStyle = ({@required Widget child}) => child
+      .padding(all: 15)
+      .decorated(
+        borderRadius: BorderRadius.circular(20),
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [
+            Colors.pink[200],
+            Colors.amber[200],
+          ],
+        ),
+      )
+      .constrained(width: 400)
+      .alignment(Alignment.center);
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      mainAxisSize: MainAxisSize.min,
+      children: <Widget>[
+        Text('styled_widget', style: GoogleFonts.satisfy(textStyle: _textStyle)),
+        SvgPicture.asset('assets/ballet.svg')
+            .constrained(width: 50, height: 50)
+            .padding(left: 20),
+      ],
+    ).parent(_widgetStyle);
+  }
+}
+
 ```
