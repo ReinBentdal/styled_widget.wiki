@@ -1,4 +1,4 @@
-<img src="https://github.com/ReinBentdal/styled_widget/blob/master/example/assets/styled_widget.jpg?raw=true" />
+<img src="https://github.com/ReinBentdal/styled_widget/raw/master/doc/assets/logo.png" />
 
 ```dart
 import 'package:flutter/material.dart';
