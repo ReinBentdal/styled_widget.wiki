@@ -11,6 +11,7 @@ void main() => runApp(Main());
 class Main extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
+    print('test');
     return MaterialApp(
       home: Scaffold(
         body: SafeArea(child: UserPage()),
@@ -27,18 +28,15 @@ class UserPage extends StatelessWidget {
         .constrained(minHeight: MediaQuery.of(context).size.height - (2 * 30))
         .scrollable();
 
-    return page(
-      child: <Widget>[
-        Text('User settings')
-            .bold()
-            .fontSize(32)
-            .alignment(Alignment.center)
-            .padding(bottom: 20),
+    return <Widget>[
+        Text(
+          'User settings',
+          style: TextStyle(fontWeight: FontWeight.bold, fontSize: 32),
+        ).alignment(Alignment.center).padding(bottom: 20),
         UserCard(),
         ActionsRow(),
         Settings(),
-      ].toColumn(),
-    );
+      ].toColumn().parent(page);
   }
 }
 
@@ -53,14 +51,21 @@ class UserCard extends StatelessWidget {
           .constrained(height: 50, width: 50)
           .padding(right: 10),
       <Widget>[
-        Text('Rein Gundersen Bentdal')
-            .textColor(Colors.white)
-            .fontSize(18)
-            .fontWeight(FontWeight.w600)
-            .padding(bottom: 5),
-        Text('Creative builder')
-            .textColor(Colors.white.withOpacity(0.6))
-            .fontSize(12),
+        Text(
+          'Rein Gundersen Bentdal',
+          style: TextStyle(
+            color: Colors.white,
+            fontSize: 18,
+            fontWeight: FontWeight.bold,
+          ),
+        ).padding(bottom: 5),
+        Text(
+          'Creative builder',
+          style: TextStyle(
+            color: Colors.white.withOpacity(0.6),
+            fontSize: 12,
+          ),
+        ),
       ].toColumn(crossAxisAlignment: CrossAxisAlignment.start),
     ].toRow();
   }
@@ -100,9 +105,7 @@ class UserCard extends StatelessWidget {
 
 class ActionsRow extends StatelessWidget {
   Widget _buildActionItem(String name, IconData icon) {
-    final Widget actionIcon = Icon(icon)
-        .iconSize(20)
-        .iconColor(Color(0xFF42526F))
+    final Widget actionIcon = Icon(icon, size: 20, color: Color(0xFF42526F))
         .alignment(Alignment.center)
         .ripple()
         .constrained(width: 50, height: 50)
@@ -110,8 +113,13 @@ class ActionsRow extends StatelessWidget {
         .clipOval()
         .padding(bottom: 5);
 
-    final Widget actionText =
-        Text(name).textColor(Colors.black.withOpacity(0.8)).fontSize(12);
+    final Widget actionText = Text(
+      name,
+      style: TextStyle(
+        color: Colors.black.withOpacity(0.8),
+        fontSize: 12,
+      ),
+    );
 
     return <Widget>[
       actionIcon,
@@ -226,9 +234,7 @@ class _SettingsItemState extends State<SettingsItem> {
         .scale(pressed ? 0.95 : 1.0, animate: true)
         .animate(Duration(milliseconds: 150), Curves.easeOut);
 
-    final Widget icon = Icon(widget.icon)
-        .iconColor(Colors.white)
-        .iconSize(20)
+    final Widget icon = Icon(widget.icon, size: 20, color: Colors.white)
         .padding(all: 12)
         .decorated(
           color: widget.iconBgColor,
@@ -236,11 +242,22 @@ class _SettingsItemState extends State<SettingsItem> {
         )
         .padding(left: 15, right: 10);
 
-    final Widget title =
-        Text(widget.title).bold().fontSize(16).padding(bottom: 5);
+    final Widget title = Text(
+      widget.title,
+      style: TextStyle(
+        fontWeight: FontWeight.bold,
+        fontSize: 16,
+      ),
+    ).padding(bottom: 5);
 
-    final Widget description =
-        Text(widget.description).textColor(Colors.black26).bold().fontSize(12);
+    final Widget description = Text(
+      widget.description,
+      style: TextStyle(
+        color: Colors.black26,
+        fontWeight: FontWeight.bold,
+        fontSize: 12,
+      ),
+    );
 
     return settingsItem(
       child: <Widget>[
