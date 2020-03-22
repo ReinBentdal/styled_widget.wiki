@@ -18,7 +18,7 @@ class Logo extends StatelessWidget {
   );
 
   final _widgetStyle = ({@required Widget child}) => child
-      .padding(all: 15)
+      .padding(vertical: 15, horizontal: 25)
       .decorated(
         borderRadius: BorderRadius.circular(20),
         gradient: LinearGradient(
@@ -30,22 +30,25 @@ class Logo extends StatelessWidget {
           ],
         ),
       )
-      .constrained(width: 400)
+      // .constrained(width: 400)
       .alignment(Alignment.center);
 
   @override
   Widget build(BuildContext context) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
+      crossAxisAlignment: CrossAxisAlignment.center,
       mainAxisSize: MainAxisSize.min,
       children: <Widget>[
-        Text('styled_widget', style: GoogleFonts.satisfy(textStyle: _textStyle)),
+        Text('styled_widget', style: GoogleFonts.satisfy(textStyle: _textStyle))
+            // .rotate(angle: -0.1)
+            .padding(right: 15),
         SvgPicture.asset('assets/ballet.svg')
-            .constrained(width: 50, height: 50)
-            .padding(left: 20),
+            .constrained(width: 40, height: 40),
       ],
-    ).parent(_widgetStyle);
+    ).parent(_widgetStyle)
+    .scale(2)
+    ;
   }
 }
-
 ```
