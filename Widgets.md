@@ -34,12 +34,14 @@ Widget card ({Widget child}) => child
 But if the child is `null` in this case, flutter will throw an error.
 
 As you can see in the example, `backgroundColor` and `borderRadius` is combined into the `decorated` method. If you write it like this:
+```dart
 Widget card ({Widget child}) => child
   .padding(all: 20)
   .backgroundColor(Colors.white)
   .borderRadius(all: 5)
   .elevation(10);
 ```
+
 then the `backgroundColor` and `borderRadius` will each generate their own widget and the `borderRadius` will not be visible since the background color of the widget where the border radius is applied is transparent.
 
 ## Text (and TextSpan)
