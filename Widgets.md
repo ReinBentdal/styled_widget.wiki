@@ -7,7 +7,7 @@ Styled.widget(child: Widget);
 ```
 You can use it to for example define a style that does not have a specific child.
 ```dart
-Widget card = (Widget child) => Styled.widget(child: child)
+Widget card(Widget child) => Styled.widget(child: child)
   .padding(all: 20)
   .decorated(
     color: Colors.white,
