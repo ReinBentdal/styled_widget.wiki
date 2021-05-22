@@ -29,7 +29,7 @@ class Home extends StatelessWidget {
             .width(20),
         Styled.widget() // red circle
             .backgroundColor(Color(0xffFF6160))
-            .constraints(width: 200, height: 200)
+            .constrained(width: 200, height: 200)
             .clipOval()
             .gestures(
               onTap: () => showBottomSheet(
@@ -65,7 +65,7 @@ class BottomSheet extends StatelessWidget {
             .padding(vertical: 30),
       ],
     )
-        .constraints(
+        .constrained(
           height: 280,
           width: MediaQuery.of(context).size.width,
         )
