@@ -30,5 +30,6 @@
 * [semanticsLabel](#semanticsLabel)
 * [gestures](#gestures)
 * [parent](#parent)
+* [textColor](#textColor)
 
 ## padding
