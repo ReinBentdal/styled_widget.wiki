@@ -11,7 +11,7 @@ YourWidget()
     all: onTapState ? 10 : 20,
     animate: true,
   )
-  .animation(
+  .animate(
     duration: Duration(milliseconds: 300),
     curve: Curves.easeOut,
   )
@@ -22,12 +22,12 @@ An animated widget will inherit the animation from the closest ancestor, which m
 ```dart
 YourWidget()
   .padding(all: onTapState ? 10 : 20, animate: true)
-  .animation(
+  .animate(
     duration: Duration(milliseconds: 300),
     curve: Curves.easeOut,
   )
   .backgroundColor(onTapState ? Colors.white : Colors.black)
-  .animation(
+  .animate(
     duration: Duration(milliseconds: 1000),
     curve: Curves.linear,
   )
